@@ -1,0 +1,220 @@
+/* ===================================================
+   Weather Application — Stylesheet (light theme)
+=================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg-start: #cfe0fb;
+  --bg-end: #eaf0f9;
+  --accent: #3b82f6;
+  --accent-dark: #2563eb;
+  --accent-soft: #eaf1ff;
+  --surface: #ffffff;
+  --border: #e7ebf1;
+  --text: #1a1d24;
+  --text-muted: #7c8494;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --shadow-card: 0 12px 34px rgba(59, 130, 246, 0.10), 0 2px 6px rgba(16, 24, 40, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 64px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg-start), var(--bg-end));
+}
+
+/* Search card */
+body > div:first-of-type {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 34px 30px;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+body > div:first-of-type h2 {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--text);
+}
+
+body > div:first-of-type h2::before {
+  content: "☀️ ";
+}
+
+#inputCity {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 13px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fbfcfe;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+#inputCity::placeholder {
+  color: #a7aebb;
+}
+
+#inputCity:focus-visible {
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+#searchBtn {
+  background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+#searchBtn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
+}
+
+#searchBtn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+}
+
+#searchBtn:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 2px;
+}
+
+/* Output card */
+#output {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 30px 30px 26px;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#output h2 {
+  margin: 0 0 20px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-align: center;
+  color: var(--text);
+}
+
+#output h2 #name::after {
+  content: "";
+}
+
+#output h2 #country {
+  display: inline-block;
+  color: var(--accent-dark);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  background: var(--accent-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+#output > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+#output > div:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+#output > div p {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+#description {
+  text-transform: capitalize;
+  color: var(--accent-dark);
+}
+
+#temp::after {
+  content: " °C";
+  font-size: 0.85em;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+#speed::after {
+  content: " m/s";
+  font-size: 0.85em;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+#humidity::after {
+  content: " %";
+  font-size: 0.85em;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Mobile */
+@media (max-width: 440px) {
+  body {
+    padding: 40px 16px;
+  }
+
+  body > div:first-of-type,
+  #output {
+    padding: 24px 20px;
+  }
+}
